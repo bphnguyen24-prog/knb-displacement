@@ -11,13 +11,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Unzip source
+        run: |
+          for z in *.zip; do
+            [ -f "$z" ] && unzip -o "$z" -d unzipped
+          done
+          true
+
       - name: Find project folder
         id: find
         run: |
-          find . -maxdepth 3 -not -path './.git/*' | head -50
+          find . -maxdepth 4 -not -path './.git/*' | head -60
           f=$(find . -name settings.gradle -not -path './.git/*' | head -1)
           if [ -z "$f" ]; then
-            echo "::error::Khong tim thay settings.gradle trong repo"
+            echo "::error::Khong tim thay settings.gradle"
             exit 1
           fi
           echo "dir=$(dirname "$f")" >> "$GITHUB_OUTPUT"
